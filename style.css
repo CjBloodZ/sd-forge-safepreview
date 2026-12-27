@@ -1,0 +1,197 @@
+/* SafePreview - Privacy Gaussian Blur Toggle for Generated Output Panels */
+
+.safepreview-bar {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    width: 100% !important;
+    flex: 0 0 auto !important;
+    box-sizing: border-box !important;
+    margin: 0 0 -4px 0 !important;
+    padding: 0 2px !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.safepreview-switch {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    cursor: pointer !important;
+    user-select: none !important;
+    margin: 0 !important;
+    padding: 1px 4px !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.safepreview-switch input[type="checkbox"] {
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    width: 50px !important;
+    height: 22px !important;
+    min-width: 50px !important;
+    min-height: 22px !important;
+    max-width: 50px !important;
+    max-height: 22px !important;
+    border-radius: 14px !important;
+    border: 1.5px solid #282c34 !important;
+    outline: none !important;
+    cursor: pointer !important;
+    position: relative !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+    box-sizing: border-box !important;
+    flex: 0 0 50px !important;
+    transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important;
+    background: linear-gradient(180deg, #d32f2f 0%, #b71c1c 100%) !important;
+    box-shadow: inset 0 1.5px 3px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+}
+
+.safepreview-switch input[type="checkbox"]::before {
+    content: "OFF" !important;
+    position: absolute !important;
+    right: 6px !important;
+    left: auto !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    font-size: 9px !important;
+    font-weight: 900 !important;
+    font-family: system-ui, -apple-system, sans-serif !important;
+    color: #ffffff !important;
+    letter-spacing: 0.4px !important;
+    text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.85) !important;
+    pointer-events: none !important;
+    line-height: 1 !important;
+}
+
+.safepreview-switch input[type="checkbox"]::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 2px !important;
+    top: 50% !important;
+    width: 16px !important;
+    height: 16px !important;
+    border-radius: 50% !important;
+    background: radial-gradient(circle at 35% 35%, #ffffff 0%, #eceff1 60%, #b0bec5 100%) !important;
+    box-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.45), inset 0 1px 1px #ffffff !important;
+    border: 1px solid rgba(0, 0, 0, 0.15) !important;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    transform: translate(0, -50%) !important;
+    box-sizing: border-box !important;
+    pointer-events: none !important;
+}
+
+.safepreview-switch input[type="checkbox"]:checked {
+    background: linear-gradient(180deg, #43a047 0%, #2e7d32 100%) !important;
+    border-color: #1b5e20 !important;
+    box-shadow: inset 0 1.5px 3px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+}
+
+.safepreview-switch input[type="checkbox"]:checked::before {
+    content: "ON" !important;
+    left: 7px !important;
+    right: auto !important;
+}
+
+.safepreview-switch input[type="checkbox"]:checked::after {
+    transform: translate(27px, -50%) !important;
+}
+
+.safepreview-switch input[type="checkbox"]:hover {
+    filter: brightness(1.08) !important;
+}
+
+.safepreview-switch .safepreview-label {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: var(--body-text-color, #e0e0e0) !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    letter-spacing: 0.1px !important;
+}
+
+.safepreview-switch .safepreview-pct {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    font-variant-numeric: tabular-nums !important;
+    color: var(--body-text-color, #e0e0e0) !important;
+    opacity: 0.72 !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+}
+
+/* Smooth transition for generated media */
+#txt2img_gallery img,
+#img2img_gallery img,
+#extras_gallery img,
+#txt2img_gallery .livePreview img,
+#img2img_gallery .livePreview img,
+#extras_gallery .livePreview img,
+#txt2img_player video,
+#img2img_player video,
+#extras_player video,
+#lightboxModal > img {
+    transition: filter 0.18s ease !important;
+}
+
+/* Clip Gaussian blur spillover cleanly inside gallery containers */
+body.safepreview-active #txt2img_gallery,
+body.safepreview-active #img2img_gallery,
+body.safepreview-active #extras_gallery,
+body.safepreview-active #txt2img_gallery .preview,
+body.safepreview-active #img2img_gallery .preview,
+body.safepreview-active #extras_gallery .preview,
+body.safepreview-active #txt2img_gallery .image-container,
+body.safepreview-active #img2img_gallery .image-container,
+body.safepreview-active #extras_gallery .image-container,
+body.safepreview-active #txt2img_gallery .thumbnail-item,
+body.safepreview-active #img2img_gallery .thumbnail-item,
+body.safepreview-active #extras_gallery .thumbnail-item,
+body.safepreview-active #txt2img_gallery .livePreview,
+body.safepreview-active #img2img_gallery .livePreview,
+body.safepreview-active #extras_gallery .livePreview,
+body.safepreview-active #txt2img_player,
+body.safepreview-active #img2img_player,
+body.safepreview-active #extras_player {
+    overflow: hidden !important;
+}
+
+/* Apply CSS Gaussian blur (standard deviation = --safepreview-radius) */
+body.safepreview-active #txt2img_gallery img,
+body.safepreview-active #img2img_gallery img,
+body.safepreview-active #extras_gallery img,
+body.safepreview-active #txt2img_gallery .livePreview img,
+body.safepreview-active #img2img_gallery .livePreview img,
+body.safepreview-active #extras_gallery .livePreview img,
+body.safepreview-active #txt2img_player video,
+body.safepreview-active #img2img_player video,
+body.safepreview-active #extras_player video,
+body.safepreview-active #lightboxModal > img {
+    filter: blur(var(--safepreview-radius, 0px)) !important;
+    -webkit-filter: blur(var(--safepreview-radius, 0px)) !important;
+}
+
+/* Blur tiled background preview inside the fullscreen lightbox modal */
+body.safepreview-active #lightboxModal[style*="background-image"]:not([style*="background-image: none"])::before {
+    content: "" !important;
+    position: fixed !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+    backdrop-filter: blur(var(--safepreview-radius, 0px)) !important;
+    -webkit-backdrop-filter: blur(var(--safepreview-radius, 0px)) !important;
+}
+
+body.safepreview-active #lightboxModal .modalControls,
+body.safepreview-active #lightboxModal .modalPrev,
+body.safepreview-active #lightboxModal .modalNext {
+    z-index: 2 !important;
+}
